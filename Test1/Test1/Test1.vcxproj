@@ -1,6 +1,50 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Lab1_4|Win32">
+      <Configuration>Lab1_4</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Lab1_4|x64">
+      <Configuration>Lab1_4</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Lab1_3_1|Win32">
+      <Configuration>Lab1_3_1</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Lab1_3_1|x64">
+      <Configuration>Lab1_3_1</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Lab1_3_2|Win32">
+      <Configuration>Lab1_3_2</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Lab1_3_2|x64">
+      <Configuration>Lab1_3_2</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Lab1_3_3|Win32">
+      <Configuration>Lab1_3_3</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Lab1_3_3|x64">
+      <Configuration>Lab1_3_3</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Lab1_3_4|Win32">
+      <Configuration>Lab1_3_4</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Lab1_3_4|x64">
+      <Configuration>Lab1_3_4</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Lab1_1|Win32">
+      <Configuration>Lab1_1</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
     <ProjectConfiguration Include="Debug|Win32">
       <Configuration>Debug</Configuration>
       <Platform>Win32</Platform>
@@ -8,6 +52,10 @@
     <ProjectConfiguration Include="Release|Win32">
       <Configuration>Release</Configuration>
       <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Lab1_1|x64">
+      <Configuration>Lab1_1</Configuration>
+      <Platform>x64</Platform>
     </ProjectConfiguration>
     <ProjectConfiguration Include="Debug|x64">
       <Configuration>Debug</Configuration>
@@ -24,9 +72,10 @@
     <ProjectGuid>{c37dcb04-3dca-4caf-a999-0776042ed135}</ProjectGuid>
     <RootNamespace>Test1</RootNamespace>
     <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+    <PreferredToolArchitecture Condition="'$(PROCESSOR_ARCHITECTURE)'=='AMD64' And '$(PreferredToolArchitecture)'==''">x64</PreferredToolArchitecture>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
-  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32' Or '$(Configuration)|$(Platform)'=='Lab1_1|Win32' Or ('$(Platform)'=='Win32' And $(Configuration.StartsWith('Lab1_3_'))) Or '$(Configuration)|$(Platform)'=='Lab1_4|Win32'" Label="Configuration">
     <ConfigurationType>Application</ConfigurationType>
     <UseDebugLibraries>true</UseDebugLibraries>
     <PlatformToolset>v143</PlatformToolset>
@@ -39,7 +88,7 @@
     <WholeProgramOptimization>true</WholeProgramOptimization>
     <CharacterSet>Unicode</CharacterSet>
   </PropertyGroup>
-  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64' Or '$(Configuration)|$(Platform)'=='Lab1_1|x64' Or ('$(Platform)'=='x64' And $(Configuration.StartsWith('Lab1_3_'))) Or '$(Configuration)|$(Platform)'=='Lab1_4|x64'" Label="Configuration">
     <ConfigurationType>Application</ConfigurationType>
     <UseDebugLibraries>true</UseDebugLibraries>
     <PlatformToolset>v143</PlatformToolset>
@@ -57,20 +106,25 @@
   </ImportGroup>
   <ImportGroup Label="Shared">
   </ImportGroup>
-  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|Win32' Or '$(Configuration)|$(Platform)'=='Lab1_1|Win32' Or ('$(Platform)'=='Win32' And $(Configuration.StartsWith('Lab1_3_'))) Or '$(Configuration)|$(Platform)'=='Lab1_4|Win32'">
     <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
   </ImportGroup>
   <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
     <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
   </ImportGroup>
-  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|x64' Or '$(Configuration)|$(Platform)'=='Lab1_1|x64' Or ('$(Platform)'=='x64' And $(Configuration.StartsWith('Lab1_3_'))) Or '$(Configuration)|$(Platform)'=='Lab1_4|x64'">
     <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
   </ImportGroup>
   <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
   </ImportGroup>
   <PropertyGroup Label="UserMacros" />
-  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+  <PropertyGroup>
+    <FreeGlutRoot Condition="'$(FreeGlutRoot)'==''">$(MSBuildProjectDirectory)\..\packages\freeglut</FreeGlutRoot>
+    <FreeGlutArch Condition="'$(Platform)'=='Win32'">x86</FreeGlutArch>
+    <FreeGlutArch Condition="'$(Platform)'=='x64'">x64</FreeGlutArch>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32' Or '$(Configuration)|$(Platform)'=='Lab1_1|Win32' Or ('$(Platform)'=='Win32' And $(Configuration.StartsWith('Lab1_3_'))) Or '$(Configuration)|$(Platform)'=='Lab1_4|Win32'">
     <ClCompile>
       <WarningLevel>Level3</WarningLevel>
       <SDLCheck>true</SDLCheck>
@@ -96,7 +150,7 @@
       <GenerateDebugInformation>true</GenerateDebugInformation>
     </Link>
   </ItemDefinitionGroup>
-  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64' Or '$(Configuration)|$(Platform)'=='Lab1_1|x64' Or ('$(Platform)'=='x64' And $(Configuration.StartsWith('Lab1_3_'))) Or '$(Configuration)|$(Platform)'=='Lab1_4|x64'">
     <ClCompile>
       <WarningLevel>Level3</WarningLevel>
       <SDLCheck>true</SDLCheck>
@@ -122,10 +176,43 @@
       <GenerateDebugInformation>true</GenerateDebugInformation>
     </Link>
   </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(FreeGlutArch)'!=''">
+    <ClCompile>
+      <AdditionalIncludeDirectories>$(FreeGlutRoot)\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>FREEGLUT_LIB_PRAGMAS=0;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+    <Link>
+      <AdditionalLibraryDirectories>$(FreeGlutRoot)\$(FreeGlutArch);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>freeglut.lib;opengl32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="FileName.cpp" />
+    <ClCompile Include="Test1.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)'!='Lab1_1'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="Lab1_2.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)'!='Debug' And '$(Configuration)'!='Release'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="672110109_Lab1_3_1.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)'!='Lab1_3_1'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="672110109_Lab1_3_2.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)'!='Lab1_3_2'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="672110109_Lab1_3_3.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)'!='Lab1_3_3'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="672110109_Lab1_4.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)'!='Lab1_4'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="672110109_Lab1_3_4.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)'!='Lab1_3_4'">true</ExcludedFromBuild>
+    </ClCompile>
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <Target Name="CopyFreeGlutRuntime" AfterTargets="CopyFilesToOutputDirectory" Condition="'$(FreeGlutArch)'!=''">
+    <Copy SourceFiles="$(FreeGlutRoot)\$(FreeGlutArch)\freeglut.dll" DestinationFolder="$(OutDir)" SkipUnchangedFiles="true" />
+  </Target>
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>
 </Project>
